@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-heading: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-work-sans), system-ui, sans-serif;
+
+  /* Brand — deep forest green */
+  --color-forest-50: #ecfdf3;
+  --color-forest-100: #d1fadf;
+  --color-forest-200: #a6f4c5;
+  --color-forest-300: #6ce9a6;
+  --color-forest-400: #32d583;
+  --color-forest-500: #12b76a;
+  --color-forest-600: #039855;
+  --color-forest-700: #027a48;
+  --color-forest-800: #05603a;
+  --color-forest-900: #054f31;
+  --color-forest-950: #052e1a;
+
+  /* Accent — warm amber */
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fef0c7;
+  --color-gold-200: #fedf89;
+  --color-gold-300: #fec84b;
+  --color-gold-400: #fdb022;
+  --color-gold-500: #f79009;
+  --color-gold-600: #dc6803;
+  --color-gold-700: #b54708;
+
+  /* Warm neutral canvas */
+  --color-canvas: #fbfaf7;
+  --color-ink: #14201a;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+}
+
+:root {
+  --background: #fbfaf7;
+  --foreground: #14201a;
+}
+
+* {
+  border-color: color-mix(in oklab, var(--color-forest-950) 8%, transparent);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Safe area for bottom nav */
+.pb-nav {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+/* ── Organic grain texture overlay ─────────────────────────────────────────── */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ── Gradient mesh backgrounds ─────────────────────────────────────────────── */
+.mesh-forest {
+  background:
+    radial-gradient(70% 90% at 15% 10%, rgba(5, 96, 58, 0.55) 0%, transparent 55%),
+    radial-gradient(60% 70% at 95% 20%, rgba(247, 144, 9, 0.35) 0%, transparent 55%),
+    radial-gradient(80% 90% at 50% 120%, rgba(2, 122, 72, 0.65) 0%, transparent 60%),
+    #052e1a;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, #fec84b, #f79009 55%, #fdb022);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Elevated card shadow (soft, layered) ──────────────────────────────────── */
+.shadow-card {
+  box-shadow:
+    0 1px 2px rgba(5, 46, 26, 0.04),
+    0 8px 24px -12px rgba(5, 46, 26, 0.16);
+}
+.shadow-card-hover {
+  box-shadow:
+    0 2px 4px rgba(5, 46, 26, 0.06),
+    0 24px 48px -18px rgba(5, 46, 26, 0.28);
+}
+.shadow-glow-gold {
+  box-shadow: 0 10px 40px -10px rgba(247, 144, 9, 0.5);
+}
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fc-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fc-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fc-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes fc-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes fc-shine {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.animate-fade-up { animation: fc-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fc-fade-in 0.5s ease both; }
+.animate-float   { animation: fc-float 5s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fc-marquee 28s linear infinite;
+}
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, #f0efe9 25%, #e7e5dd 37%, #f0efe9 63%);
+  background-size: 400% 100%;
+  animation: fc-shine 1.4s ease infinite;
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track { animation: none; }
+}
